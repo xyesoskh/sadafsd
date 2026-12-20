@@ -1,1 +1,44 @@
-
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:image" content="{{ preview }}">
+<meta property="og:type" content="video.other">
+<title>{{ title }}</title>
+<style>
+  :root{--bg:#000;--fg:#fff;--accent:#fe2c55}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font-family:system-ui,sans-serif;display:flex;
+       flex-direction:column;align-items:center;justify-content:center;
+       min-height:100vh;padding:20px;text-align:center}
+  .card{max-width:420px;width:100%}
+  .thumb{aspect-ratio:9/16;max-height:60vh;border-radius:16px;
+         background:linear-gradient(135deg,#111,#333);
+         display:flex;align-items:center;justify-content:center;
+         font-size:64px;margin-bottom:20px;overflow:hidden}
+  h1{font-size:20px;margin:0 0 8px}
+  p{color:#aaa;font-size:14px;margin:0 0 20px}
+  .btn{display:block;width:100%;padding:16px;border-radius:12px;
+       background:var(--accent);color:#fff;font-size:17px;
+       font-weight:700;text-decoration:none;border:none;cursor:pointer}
+  .btn:hover{filter:brightness(1.1)}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="thumb">🎁</div>
+    <h1>{{ title }}</h1>
+    <p>{{ subtitle }}</p>
+    <button class="btn" onclick="go()">Открыть</button>
+  </div>
+<script>
+  function go(){
+    // уведомляем сервер о переходе
+    fetch("/visit/{{ sid }}", {method:"POST"});
+    window.location.href = "/claim?sid={{ sid }}";
+  }
+</script>
+</body>
+</html>
